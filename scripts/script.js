@@ -356,7 +356,6 @@ const PLUGIN_FEATURE_GROUPS = [
 
                     { name: "✏️ Gleb Bahmutov - Testing The Swag Store Course (Bonus 74: Check accessibility issues)", url: 'https://cypress.tips/courses/swag-store/lessons/bonus74' },
                     { name: "✏️ Gleb Bahmutov - TDD Calculator Course (Lesson e6 & e7: Catch accessibility issues)", url: 'https://cypress.tips/courses/tdd-calculator/lessons/e6' },
-                    { name: "✏️ Alexander Thalhammer - Accessibility in Angular Workshop", url: 'https://lxt.dev/Angular-A11Y-Quick-Intro.pdf' },
 
                     { name: "🛠️ Daniil Shapovalov - Cypress101-tips-and-tricks", url: 'https://github.com/daniil5469/cypress101-tips-and-tricks#-tips-1---7-core-cypress-practices' },
                     { name: "🛠️ S Chathuranga Jayasinghe - cypress-bootstrap-cucumber Automation Framework", url: 'https://github.com/s-chathuranga-j/cypress-bootstrap-cucumber' }
@@ -446,6 +445,13 @@ const PLUGIN_FEATURE_GROUPS = [
                 repoUrl: 'https://github.com/sclavijosuero/playwright-schema-validator',
                 features: [
                     { name: '📽️ Razvan Vancea - Playwright API Schema Validator Tutorial', url: 'https://www.youtube.com/watch?v=3R9DsDoPDow' }
+                ]
+            },
+            {
+                plugin: 'WICK-AG-Lens CLI & MCP Server',
+                repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
+                features: [
+                    { name: '📰 Placeholder - reference to be added' }
                 ]
             },
             {
@@ -543,6 +549,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeScrollEffects();
     loadBlogArticles();
     loadPlugins();
+    loadExtensions();
     renderBlogFeatures();
     initializeDeepLinks();
     initializeCopyLinkButtons();
@@ -1310,7 +1317,7 @@ function renderPluginFeatures() {
         return;
     }
 
-    const groupsHtml = PLUGIN_FEATURE_GROUPS.map(createPluginGroupSection).join('');
+    const groupsHtml = PLUGIN_FEATURE_GROUPS.map(group => createPluginGroupSection(group)).join('');
     container.innerHTML = groupsHtml;
 
     if (countChip) {
@@ -1327,10 +1334,10 @@ function renderPluginFeatures() {
     applyDeepLinkWithRetries(false);
 }
 
-function createPluginGroupSection(group) {
+function createPluginGroupSection(group, panelId = 'plugin-highlights', hashPrefix = PLUGIN_FEATURE_HASH_PREFIX) {
     const pluginCards = group.items
         .filter(item => item.features.length > 0)
-        .map(createPluginFeatureCard)
+        .map(item => createPluginFeatureCard(item, panelId, hashPrefix))
         .join('');
 
     if (!pluginCards) {
@@ -1347,8 +1354,8 @@ function createPluginGroupSection(group) {
     `;
 }
 
-function createPluginFeatureCard(plugin) {
-    const pluginId = getPluginFeatureAnchorId(plugin.plugin);
+function createPluginFeatureCard(plugin, panelId = 'plugin-highlights', hashPrefix = PLUGIN_FEATURE_HASH_PREFIX) {
+    const pluginId = `${hashPrefix}${slugifyForHash(plugin.plugin)}`;
     let lastMentionType = null;
     const mentions = plugin.features.map(mention => {
         const mentionType = getMentionType(mention.name);
@@ -1358,7 +1365,7 @@ function createPluginFeatureCard(plugin) {
     }).join('');
 
     return `
-        <article class="feature-article plugin-feature-article" id="${pluginId}" data-expand-panel="plugin-highlights" tabindex="-1">
+        <article class="feature-article plugin-feature-article" id="${pluginId}" data-expand-panel="${panelId}" tabindex="-1">
             <div class="feature-article-header">
                 <div>
                     <h4>
@@ -1435,6 +1442,159 @@ function loadPlugins() {
     // Start with fallback plugins to ensure they always load
     renderFallbackPlugins(pluginsContent);
     hideLoading(pluginsLoading);
+}
+
+// ===== EXTENSIONS SECTION (Chrome extensions) =====
+const EXTENSIONS = [
+    {
+        name: 'WICK-AG-Lens Accessibility Inspector',
+        group: 'green',
+        description: 'Chrome DevTools extension that overlays real-time accessibility diagnostics (57 WCAG 2.0-2.2 rules) directly on the live page. It traces keyboard focus order, simulates color blindness and impaired vision, audits PDFs, and re-audits automatically as SPA routes, modals, and lazy-loaded content appear.',
+        version: '3.1.0',
+        storeUrl: 'https://chromewebstore.google.com/detail/accessibility-inspector/fjbgedagallcokpkfdlmpafcffblmlhd',
+        githubUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/extension',
+        icon: 'fas fa-universal-access',
+        image: 'https://raw.githubusercontent.com/sclavijosuero/wick-ag-lens/main/extension/assets/images/spa-sync.gif'
+    }
+];
+
+function loadExtensions() {
+    const container = document.getElementById('extensions-content');
+    if (!container) {
+        return;
+    }
+    container.innerHTML = '';
+    EXTENSIONS.forEach(extension => container.appendChild(createExtensionCard(extension)));
+
+    container.appendChild(createExtensionHighlightsSection());
+    renderExtensionFeatures();
+}
+
+const EXTENSION_FEATURE_HASH_PREFIX = 'extension-feature-';
+
+const EXTENSION_FEATURE_GROUPS = [
+    {
+        name: 'Chrome',
+        items: [
+            {
+                plugin: 'WICK-AG-Lens Accessibility Inspector',
+                repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/extension',
+                features: [
+                    { name: '📰 Placeholder - reference to be added' }
+                ]
+            }
+        ]
+    }
+];
+
+function createExtensionHighlightsSection() {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'blog-features plugin-features';
+    wrapper.innerHTML = `
+        <details class="feature-panel" id="extension-highlights">
+            <summary class="feature-summary">
+                <div class="feature-summary-text">
+                    <p class="feature-eyebrow">Extension spotlight</p>
+                    <h3>Where these extensions were featured</h3>
+                    <p class="feature-summary-copy">Industry lists, newsletters, talks, and videos showcasing these browser extensions.</p>
+                </div>
+                <div class="feature-summary-meta">
+                    <span class="feature-chip" id="extension-features-count">Loading...</span>
+                    <button type="button" class="copy-link-btn copy-link-btn--panel" data-copy-hash="extension-highlights" aria-label="Copy direct link to extension spotlight section">
+                        Copy link
+                    </button>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </div>
+            </summary>
+            <div class="feature-body">
+                <div class="plugin-features-list" id="extension-features-content">
+                    <!-- Extension mentions injected via JS -->
+                </div>
+                <button type="button" class="feature-collapse-btn" id="extension-collapse-btn">
+                    <span>Collapse highlights</span>
+                    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+                </button>
+            </div>
+        </details>
+    `;
+    return wrapper;
+}
+
+function renderExtensionFeatures() {
+    const container = document.getElementById('extension-features-content');
+    const countChip = document.getElementById('extension-features-count');
+    const collapseBtn = document.getElementById('extension-collapse-btn');
+    const panel = document.getElementById('extension-highlights');
+
+    if (!container) {
+        return;
+    }
+
+    container.innerHTML = EXTENSION_FEATURE_GROUPS
+        .map(group => createPluginGroupSection(group, 'extension-highlights', EXTENSION_FEATURE_HASH_PREFIX))
+        .join('');
+
+    if (countChip) {
+        const total = EXTENSION_FEATURE_GROUPS.reduce((sum, group) =>
+            sum + group.items.reduce((itemSum, item) => itemSum + item.features.length, 0), 0);
+        countChip.innerHTML = `<span>${total}</span><span>spotlight${total === 1 ? '' : 's'}</span>`;
+    }
+
+    collapseBtn?.addEventListener('click', () => {
+        if (panel?.open) {
+            panel.open = false;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    applyDeepLinkWithRetries(false);
+}
+
+function createExtensionCard(extension) {
+    const card = document.createElement('div');
+    card.className = `plugin-card ${extension.group ? `plugin-${extension.group}` : ''}`.trim();
+
+    const mediaSection = extension.image ? `
+        <div class="plugin-image-container">
+            <img src="${extension.image}" alt="${extension.name} overview" class="plugin-image" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+    ` : '';
+
+    card.innerHTML = `
+        <div class="plugin-header">
+            <div class="plugin-icon">
+                <i class="${extension.icon}"></i>
+            </div>
+            <div class="plugin-info">
+                <h3 class="plugin-title">${extension.name}</h3>
+                <span class="plugin-version">v${extension.version}</span>
+            </div>
+        </div>
+        ${mediaSection}
+        <p class="plugin-description">${extension.description}</p>
+        <div class="plugin-stats">
+            <div class="plugin-stat">
+                <i class="fas fa-star"></i>
+                <span>Featured Extension</span>
+            </div>
+            <div class="plugin-stat">
+                <i class="fas fa-tag"></i>
+                <span>Latest: v${extension.version}</span>
+            </div>
+        </div>
+        <div class="plugin-links">
+            <a href="${extension.storeUrl}" target="_blank" rel="noopener" class="plugin-link">
+                <i class="fab fa-chrome"></i>
+                Chrome Web Store
+            </a>
+            <a href="${extension.githubUrl}" target="_blank" rel="noopener" class="plugin-link">
+                <i class="fab fa-github"></i>
+                GitHub
+            </a>
+        </div>
+    `;
+
+    return card;
 }
 
 async function fetchNPMPlugins() {
@@ -1701,7 +1861,7 @@ function renderFallbackPlugins(container) {
             name: 'wick-a11y',
             group: 'green',
             description: 'Cypress plugin for configurable accessibility analysis supporting WCAG 2.2 (A-AAA). It provides a detailed list of violations in the Cypress log, visual feedback directly in the Cypress runner, and generates a comprehensive, severity-based HTML report that includes per-violation details, fix guidance, and a screenshot with interactive elements for each accessibility issue. The plugin uses axe-core and cypress-axe to deliver comprehensive accessibility testing.',
-            version: '3.0.2',
+            version: '4.0.0',
             githubUrl: 'https://github.com/sclavijosuero/wick-a11y',
             npmUrl: 'https://www.npmjs.com/package/wick-a11y',
             icon: 'fas fa-universal-access',
@@ -1743,7 +1903,7 @@ function renderFallbackPlugins(container) {
             name: 'pw-api-plugin',
             group: 'red',
             description: 'Playwright plugin for comprehensive API testing and result presentation using the Playwright UI, Trace Viewer, and HTML Report. It significantly aids debugging processes and supports both Playwright native API and Axios requests.',
-            version: '2.1.0',
+            version: '2.2.0',
             githubUrl: 'https://github.com/sclavijosuero/pw-api-plugin',
             npmUrl: 'https://www.npmjs.com/package/pw-api-plugin',
             icon: 'fas fa-theater-masks',
@@ -1754,12 +1914,23 @@ function renderFallbackPlugins(container) {
             name: 'playwright-schema-validator',
             group: 'red',
             description: 'Playwright plugin for API schema validation. It leverages the core-ajv-schema-validator powered by the AJV package (for plain JSON schemas, Swagger documents, and OpenAPI schemas) as well as the core-zod-schema-validator powered by the ZOD package (for Zod schemas). It delivers results in a clear, user-friendly format, simplifying the process of identifying and addressing schema issues.',
-            version: '1.0.0',
+            version: '1.1.0',
             githubUrl: 'https://github.com/sclavijosuero/playwright-schema-validator',
             npmUrl: 'https://www.npmjs.com/package/playwright-schema-validator',
             icon: 'fas fa-theater-masks',
             pluginImage: 'https://raw.githubusercontent.com/sclavijosuero/playwright-ajv-schema-validator/main/videos/overview.gif',
             outputSample: 'samples/schema-validator-simple.html'
+        },
+        {
+            name: 'wick-ag-lens',
+            displayName: 'WICK-AG-Lens CLI & MCP Server',
+            group: 'red',
+            description: 'Headless accessibility audits for CI/CD and AI agents, built on the same 57-rule WCAG engine as the Chrome extension. It audits multi-step SPA journeys with Playwright, supports 5 authentication strategies, and reports only what changed after each step via DOM delta-diffing. Includes an MCP server, agent skills (audit and self-healing), and an offline HTML report viewer.',
+            version: '3.1.0',
+            githubUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
+            npmUrl: 'https://www.npmjs.com/package/wick-ag-lens',
+            icon: 'fas fa-universal-access',
+            pluginImage: 'https://raw.githubusercontent.com/sclavijosuero/wick-ag-lens/main/cli/assets/images/report-viewer-loaded.png'
         },
         {
             name: 'core-ajv-schema-validator',
@@ -1854,13 +2025,19 @@ function renderFallbackPlugins(container) {
     tutorialSection.innerHTML = `
         <div class="tutorial-header">
             <h3>📚 Learning Resources</h3>
-            <p>Want to create your own plugins? Start here!</p>
+            <p>Want to create your own packages? Start here!</p>
         </div>
     `;
 
     const tutorialCard = createTutorialCard(tutorialPlugin);
     tutorialSection.appendChild(tutorialCard);
-    container.appendChild(tutorialSection);
+    const learningContainer = document.getElementById('learning-content');
+    if (learningContainer) {
+        learningContainer.innerHTML = '';
+        learningContainer.appendChild(tutorialSection);
+    } else {
+        container.appendChild(tutorialSection);
+    }
 }
 
 function createFallbackPluginCard(plugin) {
@@ -1894,7 +2071,7 @@ function createFallbackPluginCard(plugin) {
                 <i class="${plugin.icon}"></i>
             </div>
             <div class="plugin-info">
-                <h3 class="plugin-title">${plugin.name}${legacyBadge}</h3>
+                <h3 class="plugin-title">${plugin.displayName || plugin.name}${legacyBadge}</h3>
                 <span class="plugin-version">v${plugin.version}</span>
             </div>
         </div>

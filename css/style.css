@@ -1685,7 +1685,8 @@ summary:focus-visible,
 }
 
 /* ===== PLUGINS SECTION ===== */
-.plugins {
+.plugins,
+.extensions {
     padding: var(--spacing-3xl) 0;
     background: linear-gradient(180deg, #fffdfa 0%, #f6f0e6 100%);
 }
@@ -1694,6 +1695,11 @@ summary:focus-visible,
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: var(--spacing-xl);
+}
+
+/* Keep extension cards in a two-column layout even when there is only one */
+.extensions .plugins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .plugin-group-heading {
@@ -1994,6 +2000,14 @@ summary:focus-visible,
     margin-top: var(--spacing-3xl);
     padding-top: var(--spacing-xl);
     border-top: 2px solid var(--border-color);
+}
+
+.learning {
+    padding-top: 0;
+}
+
+.learning .tutorial-section {
+    margin-top: 0;
 }
 
 .tutorial-header {
@@ -2354,7 +2368,8 @@ section + section::before {
         gap: var(--spacing-xl);
     }
     
-    .plugins-grid {
+    .plugins-grid,
+    .extensions .plugins-grid {
         grid-template-columns: 1fr;
     }
 }
