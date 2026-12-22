@@ -280,6 +280,21 @@ const COMMUNITY_FEATURES = [
             { name: '📰 Cypress.io Newsletter August edition (Aug 2026)', url: 'https://go.cypress.io/cypress-newsletter.-check-out-whats-new-with-cypress' },
             { name: '📰 Cypress.io Newsletter September edition (Sep 2026)', url: 'https://go.cypress.io/cypress-newsletter-september-2026' }
         ]
+    },
+    {
+        title: 'Stop Guessing Where Your Accessibility Issues Are: Unleash the WICK-AG-Lens Chrome Extension to Target Them on the Spot',
+        articleUrl: 'https://dev.to/sebastianclavijo/stop-guessing-where-your-accessibility-issues-are-unleash-the-wick-ag-lens-chrome-extension-to-1n8m',
+        outlets: [
+            { name: '📰 Software Testing Weekly Issue #331 (Oct 2026)', url: 'https://softwaretestingweekly.com/issues/331/' },
+            { name: '📰 QA Daily (Oct 2026)', url: 'https://www.qadaily.dev/article/31933-stop-guessing-where-your-accessibility-issues-are-unleash-the-wick-ag' }
+        ]
+    },
+    {
+        title: 'WICK-AG-Lens Goes Headless: Real-Time A11y via CLI, MCP Server & Agent Skill, Starring agent-browser and Playwright Chromium',
+        articleUrl: 'https://dev.to/sebastianclavijo/wick-ag-lens-goes-headless-real-time-a11y-via-cli-mcp-server-agent-skill-starring-25oj',
+        outlets: [
+            { name: '📰 QA Daily (Dec 2026)', url: 'https://www.qadaily.dev/article/53897-wick-ag-lens-goes-headless-real-time-a11y-via-cli-mcp-server-and' }
+        ]
     }
 ];
 
@@ -326,6 +341,7 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: '📽️ Ioan Solderea (Rester Test) - Wick A11y - Cypress Plugin for Automated Accessibility Checks', url: 'https://www.youtube.com/watch?v=tqeZTopcy50' },
                     { name: "📽️ Peter Michael Souza Jr - 20 Things I'd Tell Myself If I Was Learning Cypress for the First Time - Video & Article", url: 'https://www.petermsouzajr.com/blog/20-things-id-tell-myself-if-i-was-learning-cypress-for-the-first-time' },
                     { name: '📽️ Test Guild News Show (Mar 2025)', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7439410355727982592/' },
+                    { name: '📽️ Gleb Bahmutov - Presentation: Does This Look Ok To You, Computer? (Dec 2026)', url: 'https://slides.com/bahmutov/does-this-look-ok-to-you-computer#/6/3' },
 
                     { name: '📰 TestGuild Automation in DevSecOps Newsletter (Jul 2024)', url: 'https://www.linkedin.com/pulse/ai-etl-testing-shift-left-dead-cypress-a11y-more-joe-colantonio-f6l0e/' },
                     { name: '📰 The Automation Insider Issue 13 Newsletter', url: 'https://automationinsider.substack.com/p/the-automation-insider-issue-13?r=zfnsk&utm_campaign=post&utm_medium=web&triedRedirect=true' },
@@ -351,8 +367,14 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips March 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-march-2026' },
                     { name: '📰 Cypress.io - Plugin Select: wick-a11y', url: 'https://www.linkedin.com/posts/cypress.io_wick-a11y-plugin-select-accessibility-activity-7452385761556996098-s5YW/' },
                     { name: '📰 Vitaly Skadorva - Accessibility Testing: Best Practices', url: 'https://dev.to/vitalyskadorva/accessibility-testing-best-practices-3li9' },
-                    { name: '📰 nevercodealone.de - Was ist Axe DevTools mit Cypress?', url: 'https://nevercodealone.de/de/accessibility-webdesign-frontend/axe-devtools-cypress-accessibility-testing' },
+                    { name: '📰 Roland Golla (Never Code Alone) - Axe DevTools and Cypress Accessibility Testing', url: 'https://nevercodealone.de/de/accessibility-webdesign-frontend/axe-devtools-cypress-accessibility-testing' },
                     { name: "📰 Abigail Armijo - Solution to Challenge 4 - Accessibility testing", url: 'https://dev.to/abigail_armijo/solution-to-challenge-4-accessibility-testing-3ggn' },
+                    { name: '📰 Paulo Pereira (SoftDesign) - Testes automatizados de acessibilidade com Playwright: como começar em um projeto novo e em projetos já existentes', url: 'https://www.softdesign.com.br/blog/testes-automatizados-de-acessibilidade' },
+                    { name: '📰 Artur Basak (Digital Garden) - Accessibility: a developer\'s field guide', url: 'https://arturbasak.dev/garden/accessibility-tools-and-quality-gates_en' },
+                    { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips October 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-october-2026' },
+                    { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips November 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-november-2026' },
+
+                    { name: '📚 Vitaly Skadorva - Book: Ultimate Web Automation Testing with Cypress (Second Edition): Master End-to-End, Component, API, Accessibility, Visual, AI-Assisted Testing, CI/CD, and Cypress Cloud (2nd Edition - Chapter 9) (Nov 2026)', url: 'https://www.amazon.com/s?k=9788169646925&i=stripbooks&linkCode=qs' },
 
                     { name: "✏️ Gleb Bahmutov - Testing The Swag Store Course (Bonus 74: Check accessibility issues)", url: 'https://cypress.tips/courses/swag-store/lessons/bonus74' },
                     { name: "✏️ Gleb Bahmutov - TDD Calculator Course (Lesson e6 & e7: Catch accessibility issues)", url: 'https://cypress.tips/courses/tdd-calculator/lessons/e6' },
@@ -434,6 +456,7 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: "📽️ Alan Void - Esse plugin para PLAYWRIGHT é muito bom!", url: 'https://www.youtube.com/watch?v=-VzclPt6eFA' },
                     { name: '📽️ Test Guild News Show (Mar 2025)', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7302376476731916288/' },
                     { name: "📽️ JoanMedia - Boost Your Testing Workflow with Playwright's PW-API-PLUGIN", url: 'https://www.youtube.com/watch?v=fdbs-UQQfRY' },
+                    { name: '📽️ JoanMedia - Playwright API Testing Just Got MUCH Better 🚀 | pw-api-plugin (Sep 2026)', url: 'https://www.youtube.com/watch?v=jdmJsm6HAtI' },
 
                     { name: '📰 Test Guild Automation in DevSecOps Newsletter (Mar 2025)', url: 'https://www.linkedin.com/pulse/visual-api-testing-playwright-jmeter-book-more-joe-colantonio-cwmze/' },
                     { name: '📰 testdriver.ai - How to Enhance API Testing in Playwright with the New PW-API-PLUGIN', url: 'https://testdriver.ai/articles/how-to-enhance-api-testing-in-playwright-with-the-new-pw-api-plugin' },
@@ -451,7 +474,7 @@ const PLUGIN_FEATURE_GROUPS = [
                 plugin: 'WICK-AG-Lens CLI & MCP Server',
                 repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
                 features: [
-                    { name: '📰 Placeholder - reference to be added' }
+                    { name: '📰 Butch Mayhew - AI in QA Issue #39 (Dec 2026)', url: 'https://aiinqa.com/ai-in-qa-issue-39/' }
                 ]
             },
             {
@@ -550,6 +573,7 @@ document.addEventListener('DOMContentLoaded', function () {
     loadBlogArticles();
     loadPlugins();
     loadExtensions();
+    loadPodcasts();
     renderBlogFeatures();
     initializeDeepLinks();
     initializeCopyLinkButtons();
@@ -927,7 +951,8 @@ function renderBlogFeatures() {
     container.innerHTML = featuresHtml;
 
     if (countChip) {
-        countChip.innerHTML = '<span>50+</span><span>shout-outs</span>';
+        const totalShoutOuts = featuredArticles.reduce((sum, feature) => sum + feature.outlets.length, 0);
+        countChip.innerHTML = `<span>${totalShoutOuts}</span><span>shout-out${totalShoutOuts === 1 ? '' : 's'}</span>`;
     }
 
     collapseBtn?.addEventListener('click', () => {
@@ -1321,7 +1346,9 @@ function renderPluginFeatures() {
     container.innerHTML = groupsHtml;
 
     if (countChip) {
-        countChip.innerHTML = '<span>80+</span><span>spotlights</span>';
+        const totalSpotlights = PLUGIN_FEATURE_GROUPS.reduce((sum, group) =>
+            sum + group.items.reduce((itemSum, item) => itemSum + item.features.length, 0), 0);
+        countChip.innerHTML = `<span>${totalSpotlights}</span><span>spotlight${totalSpotlights === 1 ? '' : 's'}</span>`;
     }
 
     collapseBtn?.addEventListener('click', () => {
@@ -1444,6 +1471,105 @@ function loadPlugins() {
     hideLoading(pluginsLoading);
 }
 
+// ===== PODCASTS SECTION =====
+const PODCASTS = [
+    {
+        name: 'ArchQA, Unscripted - With Ivan Davidov',
+        playlistUrl: 'https://www.youtube.com/playlist?list=PLYxABk1YARBwA0TgHQrsmSRsWl6uh-FK8',
+        episodes: [
+            { title: 'QA Is Not the Last Chair. When Should QA Enter the Process?', date: 'Oct 2026', videoId: 'Re0iRhLZ4s8' },
+            { title: 'How QA Earns a Seat at the Table: Credibility, Not Authority', date: 'Oct 2026', videoId: 'NcFHcyO1TkM' },
+            { title: 'The Cypress Dual-Verse: Where Flaky Tests Really Come From', date: 'Oct 2026', videoId: 'SLVf7_lxsd4' },
+            { title: 'The Plugin Workshop: Shipping Open Source as a QA', date: 'Nov 2026', videoId: 'WCIFCviseuk' },
+            { title: 'Accessibility Is Market Reach, Not Charity: One Billion Users You Are Ignoring', date: 'Nov 2026', videoId: 'XbuFsJYtrsE' },
+            { title: 'Cypress vs Playwright, Judged by a Cypress and Playwright Independent Contributor - part 1', date: 'Nov 2026', videoId: 'N0nujaTIGEU' },
+            { title: 'Cypress vs Playwright, Judged by a Cypress and Playwright Independent Contributor - part 2', date: 'Nov 2026', videoId: 'c5RoMpvbPKY' }
+        ]
+    }
+];
+
+const PODCAST_FEATURE_HASH_PREFIX = 'podcast-feature-';
+
+const PODCAST_FEATURE_GROUPS = [
+    {
+        name: 'ArchQA, Unscripted - With Ivan Davidov',
+        items: [
+            {
+                plugin: 'Cypress vs Playwright, Judged by a Cypress and Playwright Independent Contributor - part 2',
+                repoUrl: 'https://www.youtube.com/watch?v=c5RoMpvbPKY',
+                features: [
+                    { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips November 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-november-2026' }
+                ]
+            }
+        ]
+    }
+];
+
+const PODCAST_SPOTLIGHT = {
+    id: 'podcast-highlights',
+    prefix: PODCAST_FEATURE_HASH_PREFIX,
+    groups: PODCAST_FEATURE_GROUPS,
+    eyebrow: 'Podcast spotlight',
+    title: 'Where these episodes were featured',
+    copy: 'Newsletters, shout-outs, and posts that picked up these podcast episodes.',
+    intro: 'Curated shout-outs grouped by podcast so you can see how these episodes have been amplified.',
+    ariaLabel: 'Copy direct link to podcast spotlight section'
+};
+
+function loadPodcasts() {
+    const container = document.getElementById('podcasts-content');
+    if (!container) {
+        return;
+    }
+    container.innerHTML = '';
+
+    PODCASTS.forEach(podcast => {
+        const heading = document.createElement('div');
+        heading.className = 'plugin-group-heading';
+        heading.innerHTML = `
+            <h3>🎙️ ${podcast.name}</h3>
+            <p>${podcast.episodes.length} episodes · <a href="${podcast.playlistUrl}" target="_blank" rel="noopener">Watch the full playlist on YouTube</a></p>
+        `;
+        container.appendChild(heading);
+
+        podcast.episodes.forEach((episode, index) => {
+            container.appendChild(createPodcastEpisodeCard(episode, index + 1));
+        });
+    });
+
+    container.appendChild(createSpotlightSection(PODCAST_SPOTLIGHT));
+    renderSpotlightSection(PODCAST_SPOTLIGHT);
+}
+
+function createPodcastEpisodeCard(episode, number) {
+    const card = document.createElement('div');
+    card.className = 'plugin-card plugin-blue podcast-card';
+    const videoUrl = `https://www.youtube.com/watch?v=${episode.videoId}`;
+
+    card.innerHTML = `
+        <div class="plugin-header">
+            <div class="plugin-icon">
+                <i class="fas fa-microphone-lines"></i>
+            </div>
+            <div class="plugin-info">
+                <h3 class="plugin-title">${episode.title}</h3>
+                <span class="plugin-version">Episode ${number} · ${episode.date}</span>
+            </div>
+        </div>
+        <div class="plugin-image-container">
+            <img src="https://i.ytimg.com/vi/${episode.videoId}/hqdefault.jpg" alt="Thumbnail of the episode: ${episode.title}" class="plugin-image" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div class="plugin-links">
+            <a href="${videoUrl}" target="_blank" rel="noopener" class="plugin-link">
+                <i class="fab fa-youtube"></i>
+                Watch on YouTube
+            </a>
+        </div>
+    `;
+
+    return card;
+}
+
 // ===== EXTENSIONS SECTION (Chrome extensions) =====
 const EXTENSIONS = [
     {
@@ -1466,8 +1592,8 @@ function loadExtensions() {
     container.innerHTML = '';
     EXTENSIONS.forEach(extension => container.appendChild(createExtensionCard(extension)));
 
-    container.appendChild(createExtensionHighlightsSection());
-    renderExtensionFeatures();
+    container.appendChild(createSpotlightSection(EXTENSION_SPOTLIGHT));
+    renderSpotlightSection(EXTENSION_SPOTLIGHT);
 }
 
 const EXTENSION_FEATURE_HASH_PREFIX = 'extension-feature-';
@@ -1480,37 +1606,51 @@ const EXTENSION_FEATURE_GROUPS = [
                 plugin: 'WICK-AG-Lens Accessibility Inspector',
                 repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/extension',
                 features: [
-                    { name: '📰 Placeholder - reference to be added' }
+                    { name: '🌐 Intopia - Different types of accessibility testing tools', url: 'https://intopia.github.io/exercise/testing-tools.html' },
+
+                    { name: '📰 Software Testing Weekly Issue #331', url: 'https://softwaretestingweekly.com/issues/331/' }
                 ]
             }
         ]
     }
 ];
 
-function createExtensionHighlightsSection() {
+const EXTENSION_SPOTLIGHT = {
+    id: 'extension-highlights',
+    prefix: EXTENSION_FEATURE_HASH_PREFIX,
+    groups: EXTENSION_FEATURE_GROUPS,
+    eyebrow: 'Extension spotlight',
+    title: 'Where these extensions were featured',
+    copy: 'Industry lists, newsletters, talks, and videos showcasing these browser extensions.',
+    intro: 'Curated shout-outs grouped by browser so you can see how these extensions have been amplified.',
+    ariaLabel: 'Copy direct link to extension spotlight section'
+};
+
+function createSpotlightSection(config) {
     const wrapper = document.createElement('div');
     wrapper.className = 'blog-features plugin-features';
     wrapper.innerHTML = `
-        <details class="feature-panel" id="extension-highlights">
+        <details class="feature-panel" id="${config.id}">
             <summary class="feature-summary">
                 <div class="feature-summary-text">
-                    <p class="feature-eyebrow">Extension spotlight</p>
-                    <h3>Where these extensions were featured</h3>
-                    <p class="feature-summary-copy">Industry lists, newsletters, talks, and videos showcasing these browser extensions.</p>
+                    <p class="feature-eyebrow">${config.eyebrow}</p>
+                    <h3>${config.title}</h3>
+                    <p class="feature-summary-copy">${config.copy}</p>
                 </div>
                 <div class="feature-summary-meta">
-                    <span class="feature-chip" id="extension-features-count">Loading...</span>
-                    <button type="button" class="copy-link-btn copy-link-btn--panel" data-copy-hash="extension-highlights" aria-label="Copy direct link to extension spotlight section">
+                    <span class="feature-chip" id="${config.id}-count">Loading...</span>
+                    <button type="button" class="copy-link-btn copy-link-btn--panel" data-copy-hash="${config.id}" aria-label="${config.ariaLabel}">
                         Copy link
                     </button>
                     <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </div>
             </summary>
             <div class="feature-body">
-                <div class="plugin-features-list" id="extension-features-content">
-                    <!-- Extension mentions injected via JS -->
+                <p class="feature-intro">${config.intro}</p>
+                <div class="plugin-features-list" id="${config.id}-content">
+                    <!-- Mentions injected via JS -->
                 </div>
-                <button type="button" class="feature-collapse-btn" id="extension-collapse-btn">
+                <button type="button" class="feature-collapse-btn" id="${config.id}-collapse-btn">
                     <span>Collapse highlights</span>
                     <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
                 </button>
@@ -1520,22 +1660,22 @@ function createExtensionHighlightsSection() {
     return wrapper;
 }
 
-function renderExtensionFeatures() {
-    const container = document.getElementById('extension-features-content');
-    const countChip = document.getElementById('extension-features-count');
-    const collapseBtn = document.getElementById('extension-collapse-btn');
-    const panel = document.getElementById('extension-highlights');
+function renderSpotlightSection(config) {
+    const container = document.getElementById(`${config.id}-content`);
+    const countChip = document.getElementById(`${config.id}-count`);
+    const collapseBtn = document.getElementById(`${config.id}-collapse-btn`);
+    const panel = document.getElementById(config.id);
 
     if (!container) {
         return;
     }
 
-    container.innerHTML = EXTENSION_FEATURE_GROUPS
-        .map(group => createPluginGroupSection(group, 'extension-highlights', EXTENSION_FEATURE_HASH_PREFIX))
+    container.innerHTML = config.groups
+        .map(group => createPluginGroupSection(group, config.id, config.prefix))
         .join('');
 
     if (countChip) {
-        const total = EXTENSION_FEATURE_GROUPS.reduce((sum, group) =>
+        const total = config.groups.reduce((sum, group) =>
             sum + group.items.reduce((itemSum, item) => itemSum + item.features.length, 0), 0);
         countChip.innerHTML = `<span>${total}</span><span>spotlight${total === 1 ? '' : 's'}</span>`;
     }

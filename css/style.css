@@ -1702,6 +1702,16 @@ summary:focus-visible,
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.podcast-card .plugin-image {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.plugin-group-heading a {
+    color: inherit;
+    text-decoration: underline;
+}
+
 .plugin-group-heading {
     grid-column: 1 / -1;
     background: var(--bg-tertiary);
