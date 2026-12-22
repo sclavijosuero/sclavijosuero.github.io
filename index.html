@@ -6,6 +6,18 @@
     <title>Sebastian Clavijo Suero | Results-Driven QA Lab</title>
     <meta name="description" content="Results-driven Staff QA Engineer & SDET blending curiosity, positive skepticism, and quirky automation to ship resilient products.">
     <meta name="author" content="Sebastian Clavijo Suero">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        // Apply the saved (or system) theme before first paint to avoid a flash
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { theme = null; }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="icon" type="image/png" href="images/favicon.png">
     
     <!-- Fonts -->
@@ -19,11 +31,12 @@
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
             <div class="nav-logo">
-                <span class="nav-brand">Sebastián QA Lab</span>
+                <span class="nav-brand"><span class="nav-mark" aria-hidden="true">✓</span>Sebastián QA Lab</span>
             </div>
             <div class="nav-menu" id="nav-menu">
                 <a href="#hero" class="nav-link">Home</a>
@@ -34,10 +47,17 @@
                 <a href="#podcasts" class="nav-link">Podcasts</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
-            <div class="nav-hamburger" id="nav-hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+                    <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
+                    <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
+                    <span class="theme-toggle-label">Dark mode</span>
+                </button>
+                <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
             </div>
         </div>
     </nav>
@@ -52,9 +72,9 @@
                     <h1 class="hero-title">
                         I'm <span class="highlight">Sebastián Clavijo Suero</span>
                     </h1>
-                    <h2 class="hero-subtitle">
+                    <p class="hero-subtitle">
                         Staff QA Engineer/SDET • Engineer in Computer Science • Test Automation Expert • Open Source Contributor
-                    </h2>
+                    </p>
                     <p class="hero-description">
                         I'm that QA engineer/SDET who turns bugs into features and creates Cypress and Playwright plugins that actually make sense.
                         When I'm not breaking things professionally, I'm probably writing about it.
@@ -125,6 +145,16 @@
                     </div>
                 </div>
             </div>
+            <section class="hero-stats" aria-label="Lab report">
+                <p class="hero-stats-title"><span aria-hidden="true">$ </span>npm test --all <span class="hero-stats-pass"><i class="fas fa-check" aria-hidden="true"></i> all passing</span></p>
+                <dl class="hero-stats-list">
+                    <div class="hero-stat"><dt>Articles</dt><dd id="stat-articles">…</dd></div>
+                    <div class="hero-stat"><dt>Plugins</dt><dd id="stat-plugins">…</dd></div>
+                    <div class="hero-stat"><dt>Extensions</dt><dd id="stat-extensions">…</dd></div>
+                    <div class="hero-stat"><dt>Podcast episodes</dt><dd id="stat-episodes">…</dd></div>
+                    <div class="hero-stat"><dt>Community shout-outs</dt><dd id="stat-shoutouts">…</dd></div>
+                </dl>
+            </section>
         </div>
     </section>
 
@@ -402,6 +432,7 @@
         <div class="container">
             <div class="footer-content">
                 <p>&copy; <span id="footer-year"></span> Sebastián Clavijo Suero. Crafted in Portland with espresso, curiosity, and optimistic skepticism.</p>
+                <p class="footer-pass"><i class="fas fa-circle-check" aria-hidden="true"></i> All tests passing (as far as anyone knows).</p>
                 <script>
                   document.addEventListener('DOMContentLoaded', function() {
                     var year = new Date().getFullYear();

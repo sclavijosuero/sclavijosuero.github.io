@@ -336,7 +336,7 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: '📽️ Test Guild News Show (Nov 2024)', url: 'https://www.linkedin.com/posts/joecolantonio_how-do-you-automate-across-multiple-systems-activity-7261785050751340545-8CM6?utm_source=share&utm_medium=member_desktop' },
                     { name: "📽️ Gleb Bahmutov - Check Page Accessibility Using wick-a11y Plugin (Oct 7, 2025)", url: 'https://www.youtube.com/watch?v=G1tpXv0hv0s' },
                     { name: "📽️ Joan Esquivel Montero (JoanMedia) - Cypress Accessibility Testing powered by WICK-A11Y", url: 'https://www.youtube.com/watch?v=LVxyJMW6EJw' },
-                    { name: '📽️ Joan Esquivel Montero (JoanMedia) - Pruebas Automatizadas de Accesibilidad con Cypress + WickA11y', url: 'https://www.youtube.com/watch?v=96Sz2QCXE7I' },
+                    { name: '📽️ Joan Esquivel Montero (JoanMedia) - Pruebas Automatizadas de Accesibilidad con Cypress + WickA11y', lang: 'es', url: 'https://www.youtube.com/watch?v=96Sz2QCXE7I' },
                     { name: '📽️ Ioan Solderea (Rester Test) - European Accessibility Act 2025: Compliance Deadline Nears', url: 'https://www.youtube.com/watch?v=joP3TNdLjF8' },
                     { name: '📽️ Ioan Solderea (Rester Test) - Wick A11y - Cypress Plugin for Automated Accessibility Checks', url: 'https://www.youtube.com/watch?v=tqeZTopcy50' },
                     { name: "📽️ Peter Michael Souza Jr - 20 Things I'd Tell Myself If I Was Learning Cypress for the First Time - Video & Article", url: 'https://www.petermsouzajr.com/blog/20-things-id-tell-myself-if-i-was-learning-cypress-for-the-first-time' },
@@ -369,7 +369,7 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: '📰 Vitaly Skadorva - Accessibility Testing: Best Practices', url: 'https://dev.to/vitalyskadorva/accessibility-testing-best-practices-3li9' },
                     { name: '📰 Roland Golla (Never Code Alone) - Axe DevTools and Cypress Accessibility Testing', url: 'https://nevercodealone.de/de/accessibility-webdesign-frontend/axe-devtools-cypress-accessibility-testing' },
                     { name: "📰 Abigail Armijo - Solution to Challenge 4 - Accessibility testing", url: 'https://dev.to/abigail_armijo/solution-to-challenge-4-accessibility-testing-3ggn' },
-                    { name: '📰 Paulo Pereira (SoftDesign) - Testes automatizados de acessibilidade com Playwright: como começar em um projeto novo e em projetos já existentes', url: 'https://www.softdesign.com.br/blog/testes-automatizados-de-acessibilidade' },
+                    { name: '📰 Paulo Pereira (SoftDesign) - Testes automatizados de acessibilidade com Playwright: como começar em um projeto novo e em projetos já existentes', lang: 'pt', url: 'https://www.softdesign.com.br/blog/testes-automatizados-de-acessibilidade' },
                     { name: '📰 Artur Basak (Digital Garden) - Accessibility: a developer\'s field guide', url: 'https://arturbasak.dev/garden/accessibility-tools-and-quality-gates_en' },
                     { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips October 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-october-2026' },
                     { name: '📰 Gleb Bahmutov Newsletter - Cypress Tips November 2026', url: 'https://cypresstips.substack.com/p/cypress-tips-november-2026' },
@@ -453,7 +453,7 @@ const PLUGIN_FEATURE_GROUPS = [
                     { name: '🌐 Test Guild - The Best Open Source API Testing Tools for 2025', url: 'https://testguild.com/12-open-source-api-testing-tools-rest-soap-services/#Playwright_for_API_testing' },
                     { name: '🌐 testingmaster.in - Awesome Playwright plugins (PwAPI Plugin)', url: 'https://testingmasterdotin.github.io/awesome-playwright/' },
 
-                    { name: "📽️ Alan Void - Esse plugin para PLAYWRIGHT é muito bom!", url: 'https://www.youtube.com/watch?v=-VzclPt6eFA' },
+                    { name: "📽️ Alan Void - Esse plugin para PLAYWRIGHT é muito bom!", lang: 'pt', url: 'https://www.youtube.com/watch?v=-VzclPt6eFA' },
                     { name: '📽️ Test Guild News Show (Mar 2025)', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7302376476731916288/' },
                     { name: "📽️ JoanMedia - Boost Your Testing Workflow with Playwright's PW-API-PLUGIN", url: 'https://www.youtube.com/watch?v=fdbs-UQQfRY' },
                     { name: '📽️ JoanMedia - Playwright API Testing Just Got MUCH Better 🚀 | pw-api-plugin (Sep 2026)', url: 'https://www.youtube.com/watch?v=jdmJsm6HAtI' },
@@ -568,6 +568,8 @@ const loadArticles = () => {
 // ===== MAIN APPLICATION ===== 
 document.addEventListener('DOMContentLoaded', function () {
     // Initialize application
+    initializeTheme();
+    initializeAnimatedImageControls();
     initializeNavigation();
     initializeScrollEffects();
     loadBlogArticles();
@@ -577,13 +579,24 @@ document.addEventListener('DOMContentLoaded', function () {
     renderBlogFeatures();
     initializeDeepLinks();
     initializeCopyLinkButtons();
+    renderHeroStats();
 });
 
 // ===== NAVIGATION ===== 
+function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function initializeNavigation() {
     const navLinks = document.querySelectorAll('.nav-link');
     const hamburger = document.getElementById('nav-hamburger');
     const navMenu = document.getElementById('nav-menu');
+
+    const setMenuOpen = (isOpen) => {
+        navMenu?.classList.toggle('active', isOpen);
+        hamburger?.classList.toggle('active', isOpen);
+        hamburger?.setAttribute('aria-expanded', String(isOpen));
+    };
 
     // Smooth scrolling for navigation links
     navLinks.forEach(link => {
@@ -594,43 +607,61 @@ function initializeNavigation() {
 
             if (targetSection) {
                 targetSection.scrollIntoView({
-                    behavior: 'smooth',
+                    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
                     block: 'start'
                 });
+
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', targetId);
+                }
 
                 // Update active nav link
                 updateActiveNavLink(this);
 
                 // Close mobile menu if open
-                if (navMenu.classList.contains('active')) {
-                    navMenu.classList.remove('active');
-                    hamburger.classList.remove('active');
-                }
+                setMenuOpen(false);
             }
         });
     });
 
     // Mobile hamburger menu
     hamburger?.addEventListener('click', function () {
-        navMenu.classList.toggle('active');
-        this.classList.toggle('active');
+        setMenuOpen(!navMenu.classList.contains('active'));
+    });
+
+    // Escape closes the mobile menu and returns focus to its toggle (WCAG 2.1.2 / 3.2.x friendliness)
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navMenu?.classList.contains('active')) {
+            setMenuOpen(false);
+            hamburger?.focus();
+        }
     });
 
     // Update navigation on scroll
-    window.addEventListener('scroll', updateNavigationOnScroll);
+    window.addEventListener('scroll', updateNavigationOnScroll, { passive: true });
+    updateNavigationOnScroll();
+}
+
+function setActiveNavLink(activeLink) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link === activeLink;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+            link.setAttribute('aria-current', 'true');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
 }
 
 function updateActiveNavLink(activeLink) {
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-    });
-    activeLink.classList.add('active');
+    setActiveNavLink(activeLink);
 }
 
 function updateNavigationOnScroll() {
-    const sections = document.querySelectorAll('section');
+    const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-    const scrollPosition = window.scrollY + 100;
+    const scrollPosition = window.scrollY + 140;
 
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
@@ -638,12 +669,10 @@ function updateNavigationOnScroll() {
         const sectionId = section.getAttribute('id');
 
         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${sectionId}`) {
-                    link.classList.add('active');
-                }
-            });
+            const match = Array.from(navLinks).find(link => link.getAttribute('href') === `#${sectionId}`);
+            if (match) {
+                setActiveNavLink(match);
+            }
         }
     });
 }
@@ -684,6 +713,7 @@ function loadBlogArticles() {
 
             if (articles && articles.length > 0) {
                 renderBlogArchive(articles, blogContent);
+                setStatValue('stat-articles', articles.length);
                 hideLoading(blogLoading);
                 blogContent.classList.add('loaded');
             } else {
@@ -776,7 +806,7 @@ function renderBlogArchive(articles, container) {
                 </select>
             </div>
         </div>
-        <p class="articles-results-count" id="articles-results-count"></p>
+        <p class="articles-results-count" id="articles-results-count" role="status"></p>
         <div class="articles-archive" id="articles-archive"></div>
     `;
 
@@ -896,7 +926,7 @@ function createYearPreviewItem(article) {
 
     return `
         <li class="article-year-preview-item">
-            <a href="${article.url}" target="_blank" rel="noopener" class="article-year-preview-link">
+            <a href="${article.url}" target="_blank" rel="noopener" tabindex="-1" class="article-year-preview-link">
                 <span class="article-year-preview-title">${article.title}</span>
                 ${tagsMarkup}
             </a>
@@ -915,7 +945,7 @@ function createArticleCard(article) {
 
     return `
         <a href="${article.url}" target="_blank" rel="noopener" class="article-card">
-            <img src="${coverImage}" alt="${article.title}" class="article-image" loading="lazy">
+            <img src="${coverImage}" alt="" class="article-image" loading="lazy">
             <div class="article-content">
                 <h4 class="article-title">${article.title}</h4>
                 <p class="article-description">${article.description || 'Read this insightful article on testing and automation.'}</p>
@@ -1289,6 +1319,7 @@ function showCopyButtonState(copyButton, label, wasSuccessful) {
     const defaultLabel = copyButton.dataset.defaultLabel || copyButton.textContent.trim() || 'Copy link';
     copyButton.dataset.defaultLabel = defaultLabel;
     copyButton.textContent = label;
+    announceStatus(label);
     copyButton.classList.toggle('copy-link-btn--success', wasSuccessful);
     copyButton.classList.toggle('copy-link-btn--error', !wasSuccessful);
 
@@ -1439,12 +1470,14 @@ function slugifyForHash(value = '') {
 
 function renderPluginMention(mention, isNewGroup) {
     const groupClass = isNewGroup ? ' feature-mention-group-start' : '';
+    // WCAG 3.1.2 (Language of Parts): mark non-English references with their language
+    const langAttr = mention.lang ? ` lang="${mention.lang}"` : '';
     if (mention.url) {
         return `
             <li class="feature-mention${groupClass}">
                 <a href="${mention.url}" target="_blank" rel="noopener">
                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    <span>${mention.name}</span>
+                    <span${langAttr}>${mention.name}</span>
                 </a>
             </li>
         `;
@@ -1452,7 +1485,7 @@ function renderPluginMention(mention, isNewGroup) {
 
     return `
         <li class="feature-mention${groupClass}">
-            <span class="feature-mention-text">${mention.name}</span>
+            <span class="feature-mention-text"${langAttr}>${mention.name}</span>
         </li>
     `;
 }
@@ -1696,7 +1729,7 @@ function createExtensionCard(extension) {
 
     const mediaSection = extension.image ? `
         <div class="plugin-image-container">
-            <img src="${extension.image}" alt="${extension.name} overview" class="plugin-image" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <img src="${extension.image}" alt="${extension.name} overview" class="plugin-image" crossorigin="anonymous" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
     ` : '';
 
@@ -2192,7 +2225,7 @@ function createFallbackPluginCard(plugin) {
     const imageUrl = plugin.pluginImage || githubOverviewImage;
     const imageSection = imageUrl ? `
         <div class="plugin-image-container">
-            <img src="${imageUrl}" alt="${plugin.name} overview" class="plugin-image" loading="lazy" onerror="handleImageError(this, '${plugin.githubUrl}')">
+            <img src="${imageUrl}" alt="${plugin.name} overview" class="plugin-image" crossorigin="anonymous" loading="lazy" onerror="handleImageError(this, '${plugin.githubUrl}')">
         </div>
     ` : '';
 
@@ -2385,3 +2418,147 @@ function formatNumber(num) {
 }
 
 
+
+
+// ===== SCREEN READER STATUS MESSAGES (WCAG 4.1.3) =====
+function announceStatus(message) {
+    const region = document.getElementById('sr-status');
+    if (!region) {
+        return;
+    }
+    region.textContent = '';
+    window.setTimeout(() => { region.textContent = message; }, 30);
+}
+
+// ===== THEME (light / dark) =====
+function initializeTheme() {
+    const toggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    if (!toggle) {
+        return;
+    }
+
+    const isDark = () => root.getAttribute('data-theme') === 'dark';
+    const sync = () => toggle.setAttribute('aria-pressed', String(isDark()));
+    sync();
+
+    toggle.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem('theme', next);
+        } catch (error) {
+            // Storage can be unavailable (private mode); the choice simply won't persist.
+        }
+        sync();
+    });
+
+    // Follow the OS setting until the visitor makes an explicit choice
+    if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+            let stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (error) { stored = null; }
+            if (!stored) {
+                root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+                sync();
+            }
+        });
+    }
+}
+
+// ===== HERO STATS (computed from the page data, never hardcoded) =====
+function setStatValue(id, value) {
+    const element = document.getElementById(id);
+    if (element) {
+        element.textContent = String(value);
+    }
+}
+
+function renderHeroStats() {
+    const activePlugins = document.querySelectorAll('#plugins-content > .plugin-card:not(.legacy-plugin)').length;
+    const extensionCount = typeof EXTENSIONS !== 'undefined' ? EXTENSIONS.length : 0;
+    const episodeCount = typeof PODCASTS !== 'undefined'
+        ? PODCASTS.reduce((sum, podcast) => sum + podcast.episodes.length, 0)
+        : 0;
+    // Shout-outs across every spotlight: articles + plugins + extensions + podcasts
+    const countGroupMentions = (groups) => groups.reduce((sum, group) =>
+        sum + group.items.reduce((itemSum, item) => itemSum + item.features.length, 0), 0);
+    const shoutOuts = COMMUNITY_FEATURES.reduce((sum, feature) => sum + (feature.outlets ? feature.outlets.length : 0), 0)
+        + countGroupMentions(PLUGIN_FEATURE_GROUPS)
+        + countGroupMentions(EXTENSION_FEATURE_GROUPS)
+        + countGroupMentions(PODCAST_FEATURE_GROUPS);
+
+    setStatValue('stat-plugins', activePlugins);
+    setStatValue('stat-extensions', extensionCount);
+    setStatValue('stat-episodes', episodeCount);
+    setStatValue('stat-shoutouts', shoutOuts);
+}
+
+// ===== ANIMATED IMAGE CONTROLS (WCAG 2.2.2 Pause, Stop, Hide) =====
+// Plugin previews are animated GIFs that loop forever. Each one gets a pause/play button,
+// and visitors who prefer reduced motion start with the animation paused.
+function initializeAnimatedImageControls() {
+    document.addEventListener('load', (event) => {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement) || !img.classList.contains('plugin-image')) {
+            return;
+        }
+        if (img.dataset.motion || !/\.gif(\?|$)/i.test(img.currentSrc || img.src)) {
+            return;
+        }
+        attachMotionControl(img);
+    }, true);
+}
+
+function attachMotionControl(img) {
+    const container = img.closest('.plugin-image-container');
+    if (!container) {
+        return;
+    }
+
+    const gifSrc = img.currentSrc || img.src;
+    let posterSrc;
+    try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        posterSrc = canvas.toDataURL('image/png');
+    } catch (error) {
+        // Cross-origin without CORS: leave the animation untouched rather than break the image.
+        return;
+    }
+
+    img.dataset.motion = 'playing';
+    container.classList.add('has-motion-control');
+
+    const label = img.getAttribute('alt') || 'preview';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'motion-toggle';
+
+    const render = () => {
+        const playing = img.dataset.motion === 'playing';
+        const verb = playing ? 'Pause' : 'Play';
+        button.setAttribute('aria-label', `${verb} animation, ${label}`);
+        button.innerHTML = `<i class="fas ${playing ? 'fa-pause' : 'fa-play'}" aria-hidden="true"></i><span>${verb}</span>`;
+    };
+
+    const setPlaying = (playing) => {
+        img.dataset.motion = playing ? 'playing' : 'paused';
+        img.src = playing ? gifSrc : posterSrc;
+        render();
+    };
+
+    button.addEventListener('click', () => {
+        setPlaying(img.dataset.motion !== 'playing');
+        announceStatus(img.dataset.motion === 'playing' ? 'Animation playing' : 'Animation paused');
+    });
+
+    container.appendChild(button);
+    render();
+
+    if (prefersReducedMotion()) {
+        setPlaying(false);
+    }
+}
