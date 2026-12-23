@@ -474,7 +474,8 @@ const PLUGIN_FEATURE_GROUPS = [
                 plugin: 'WICK-AG-Lens CLI & MCP Server',
                 repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
                 features: [
-                    { name: '📰 Butch Mayhew - AI in QA Issue #39 (Dec 2026)', url: 'https://aiinqa.com/ai-in-qa-issue-39/' }
+                    { name: '📰 Butch Mayhew - AI in QA Issue #39 (Dec 2026)', url: 'https://aiinqa.com/ai-in-qa-issue-39/' },
+                    { name: '📰 tigerless.ai - What Is agent-browser and How Do You Use It With Claude Code?', url: 'https://tigerless.ai/insights/what-is-agent-browser-and-how-to-use-it-with-claude-code' }
                 ]
             },
             {
