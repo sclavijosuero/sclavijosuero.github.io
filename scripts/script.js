@@ -293,7 +293,8 @@ const COMMUNITY_FEATURES = [
         title: 'WICK-AG-Lens Goes Headless: Real-Time A11y via CLI, MCP Server & Agent Skill, Starring agent-browser and Playwright Chromium',
         articleUrl: 'https://dev.to/sebastianclavijo/wick-ag-lens-goes-headless-real-time-a11y-via-cli-mcp-server-agent-skill-starring-25oj',
         outlets: [
-            { name: '📰 QA Daily (Dec 2026)', url: 'https://www.qadaily.dev/article/53897-wick-ag-lens-goes-headless-real-time-a11y-via-cli-mcp-server-and' }
+            { name: '📰 QA Daily (Dec 2026)', url: 'https://www.qadaily.dev/article/53897-wick-ag-lens-goes-headless-real-time-a11y-via-cli-mcp-server-and' },
+            { name: '📰 Software Testing Weekly Issue #339', url: 'https://softwaretestingweekly.com/issues/339/' }
         ]
     }
 ];
@@ -475,7 +476,8 @@ const PLUGIN_FEATURE_GROUPS = [
                 repoUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
                 features: [
                     { name: '📰 Butch Mayhew - AI in QA Issue #39 (Dec 2026)', url: 'https://aiinqa.com/ai-in-qa-issue-39/' },
-                    { name: '📰 tigerless.ai - What Is agent-browser and How Do You Use It With Claude Code?', url: 'https://tigerless.ai/insights/what-is-agent-browser-and-how-to-use-it-with-claude-code' }
+                    { name: '📰 tigerless.ai - What Is agent-browser and How Do You Use It With Claude Code?', url: 'https://tigerless.ai/insights/what-is-agent-browser-and-how-to-use-it-with-claude-code' },
+                    { name: '📰 Software Testing Weekly Issue #339', url: 'https://softwaretestingweekly.com/issues/339/' }
                 ]
             },
             {
