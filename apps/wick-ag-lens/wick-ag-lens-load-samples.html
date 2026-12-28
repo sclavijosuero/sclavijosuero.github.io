@@ -34,6 +34,13 @@
       margin-right: 0.25rem;
       color: #cbd5e1;
     }
+    .sample-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-right: 0.75rem;
+    }
     .sample-btn {
       appearance: none;
       border: 1px solid #3b4456;
@@ -71,16 +78,17 @@
 </head>
 <body>
   <nav class="sample-bar" aria-label="Sample reports">
-    <span class="sample-label">Samples:</span>
-    <button type="button" class="sample-btn" data-report="healed/a11y-before" aria-pressed="false">
-      Healed: Before
-    </button>
-    <button type="button" class="sample-btn" data-report="healed/a11y-after" aria-pressed="false">
-      Healed: After
-    </button>
-    <button type="button" class="sample-btn" data-report="readonly-audit/purchase-journey" aria-pressed="false">
-      Readonly: Purchase Journey
-    </button>
+    <div class="sample-group" role="group" aria-labelledby="grp-ro">
+      <span id="grp-ro" class="sample-label">wick-ag-lens skill (read only):</span>
+      <button type="button" class="sample-btn" data-report="boxes/abi-users-boxes" aria-pressed="false">ABI Users (with screenshots)</button>
+      <button type="button" class="sample-btn" data-report="boxes/abi-dojo-boxes" aria-pressed="false">ABI Dojo (with screenshots)</button>
+      <button type="button" class="sample-btn" data-report="readonly-audit/purchase-journey" aria-pressed="false">Purchase Journey (no screenshots)</button>
+    </div>
+    <div class="sample-group" role="group" aria-labelledby="grp-heal">
+      <span id="grp-heal" class="sample-label">wick-ag-lens-self-heal skill:</span>
+      <button type="button" class="sample-btn" data-report="healed/a11y-before" aria-pressed="false">Before healing (no screenshots)</button>
+      <button type="button" class="sample-btn" data-report="healed/a11y-after" aria-pressed="false">After healing (no screenshots)</button>
+    </div>
     <span id="sample-status" class="sample-status" role="status" aria-live="polite"></span>
   </nav>
 
@@ -106,6 +114,16 @@
         canonical: 'readonly-audit/purchase-journey',
         aliases: ['readonly-audit/purchase-journey', 'purchase-journey'],
         path: './reports/readonly-audit/purchase-journey.json',
+      },
+      {
+        canonical: 'boxes/abi-dojo-boxes',
+        aliases: ['boxes/abi-dojo-boxes', 'abi-dojo-boxes'],
+        path: './reports/boxes/abi-dojo-boxes.json',
+      },
+      {
+        canonical: 'boxes/abi-users-boxes',
+        aliases: ['boxes/abi-users-boxes', 'abi-users-boxes'],
+        path: './reports/boxes/abi-users-boxes.json',
       },
     ];
 
