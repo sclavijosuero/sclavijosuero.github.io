@@ -2106,7 +2106,8 @@ function renderFallbackPlugins(container) {
             githubUrl: 'https://github.com/sclavijosuero/wick-ag-lens/tree/main/cli',
             npmUrl: 'https://www.npmjs.com/package/wick-ag-lens',
             icon: 'fas fa-universal-access',
-            pluginImage: 'https://raw.githubusercontent.com/sclavijosuero/wick-ag-lens/main/cli/assets/images/report-viewer-loaded.png'
+            pluginImage: 'https://raw.githubusercontent.com/sclavijosuero/wick-ag-lens/main/cli/assets/images/report-viewer-loaded.png',
+            outputSample: 'apps/wick-ag-lens/wick-ag-lens-load-samples.html'
         },
         {
             name: 'core-ajv-schema-validator',
