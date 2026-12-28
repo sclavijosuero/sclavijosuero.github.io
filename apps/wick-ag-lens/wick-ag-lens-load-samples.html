@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WICK-AG-Lens Report Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: #141820;
+      color: #f3f4f6;
+      border-bottom: 1px solid #2b3240;
+      font-size: 0.875rem;
+    }
+    .sample-label {
+      font-weight: 600;
+      margin-right: 0.25rem;
+      color: #cbd5e1;
+    }
+    .sample-btn {
+      appearance: none;
+      border: 1px solid #3b4456;
+      background: #1f2633;
+      color: #f3f4f6;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.375rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .sample-btn:hover {
+      background: #2b3446;
+    }
+    .sample-btn:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+    .sample-btn[aria-pressed="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .sample-status {
+      margin-left: auto;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <nav class="sample-bar" aria-label="Sample reports">
+    <span class="sample-label">Samples:</span>
+    <button type="button" class="sample-btn" data-report="healed/a11y-before" aria-pressed="false">
+      Healed: Before
+    </button>
+    <button type="button" class="sample-btn" data-report="healed/a11y-after" aria-pressed="false">
+      Healed: After
+    </button>
+    <button type="button" class="sample-btn" data-report="readonly-audit/purchase-journey" aria-pressed="false">
+      Readonly: Purchase Journey
+    </button>
+    <span id="sample-status" class="sample-status" role="status" aria-live="polite"></span>
+  </nav>
+
+  <iframe
+    id="viz"
+    title="WICK-AG-Lens Report Viewer"
+    src="./wick-ag-lens-viewer.html"
+  ></iframe>
+
+  <script>
+    const SAMPLES = [
+      {
+        canonical: 'healed/a11y-before',
+        aliases: ['healed/a11y-before', 'a11y-before'],
+        path: './reports/healed/a11y-before.json',
+      },
+      {
+        canonical: 'healed/a11y-after',
+        aliases: ['healed/a11y-after', 'a11y-after'],
+        path: './reports/healed/a11y-after.json',
+      },
+      {
+        canonical: 'readonly-audit/purchase-journey',
+        aliases: ['readonly-audit/purchase-journey', 'purchase-journey'],
+        path: './reports/readonly-audit/purchase-journey.json',
+      },
+    ];
+
+    const REPORT_MAP = new Map();
+    for (const sample of SAMPLES) {
+      for (const alias of sample.aliases) {
+        REPORT_MAP.set(alias, sample);
+      }
+    }
+
+    const frame = document.getElementById('viz');
+    const statusEl = document.getElementById('sample-status');
+    const buttons = Array.from(document.querySelectorAll('.sample-btn'));
+    let frameReady = false;
+
+    function getRequestedSample() {
+      const params = new URLSearchParams(window.location.search);
+      const raw =
+        params.get('report') ||
+        params.get('file') ||
+        window.location.hash.replace(/^#/, '');
+
+      if (!raw) return null;
+      const cleaned = decodeURIComponent(raw)
+        .trim()
+        .replace(/^\/+/, '')
+        .replace(/\.json$/i, '');
+
+      return REPORT_MAP.get(cleaned) || null;
+    }
+
+    function setActiveButton(canonicalKey) {
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.report === canonicalKey));
+      }
+    }
+
+    async function loadSample(sample, { syncUrl = false } = {}) {
+      if (!sample || !frameReady) return;
+
+      setActiveButton(sample.canonical);
+      const fileName = sample.path.split('/').pop();
+      statusEl.textContent = `Loading ${fileName}…`;
+
+      const targetUrl = new URL(sample.path, window.location.href);
+      const response = await fetch(targetUrl, { cache: 'no-cache' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} loading ${sample.path}`);
+      }
+
+      const blob = await response.blob();
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+
+      const file = new win.File([blob], fileName, { type: 'application/json' });
+      const transfer = new win.DataTransfer();
+      transfer.items.add(file);
+
+      const fileInput = doc.querySelector('input[type="file"]');
+      if (fileInput) {
+        fileInput.files = transfer.files;
+        fileInput.dispatchEvent(new win.Event('change', { bubbles: true }));
+      } else {
+        doc.body.dispatchEvent(
+          new win.DragEvent('drop', {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer: transfer,
+          })
+        );
+      }
+
+      if (syncUrl) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('report', sample.canonical);
+        nextUrl.hash = '';
+        window.history.pushState({ report: sample.canonical }, '', nextUrl);
+      }
+
+      statusEl.textContent = `Loaded ${fileName}`;
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const sample = REPORT_MAP.get(btn.dataset.report);
+        loadSample(sample, { syncUrl: true }).catch((err) => {
+          console.error('Failed to load sample report:', err);
+          statusEl.textContent = 'Could not load report';
+        });
+      });
+    }
+
+    frame.addEventListener('load', () => {
+      frameReady = true;
+      const requested = getRequestedSample();
+      if (requested) {
+        loadSample(requested).catch((err) => {
+          console.error('Failed to preload report:', err);
+          statusEl.textContent = 'Could not load report';
+        });
+      }
+    });
+
+    function syncFromLocation() {
+      const requested = getRequestedSample();
+      if (!requested) {
+        setActiveButton(null);
+        statusEl.textContent = '';
+        return;
+      }
+      loadSample(requested).catch((err) => {
+        console.error('Failed to load report from URL:', err);
+        statusEl.textContent = 'Could not load report';
+      });
+    }
+
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+  </script>
+</body>
+</html>
